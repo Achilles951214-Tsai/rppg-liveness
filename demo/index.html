@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rPPG Agent Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>rPPG × LLM Agent 真人偵測</h1>
+      <p class="sub">LLM 自己調查臉部的心跳訊號，驗證器查證每個引用的數字</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="case" role="tab">單支影片</button>
+    <button class="tab" data-view="table" role="tab">結果總表</button>
+  </nav>
+</header>
+
+<section class="controls" id="controls">
+  <label>模型與模式
+    <select id="combo"></select>
+  </label>
+  <label class="grow">影片
+    <select id="video"></select>
+  </label>
+  <button id="play" class="primary">▶ 播放調查過程</button>
+  <button id="showAll">全部顯示</button>
+  <label class="check"><input type="checkbox" id="reveal"> 顯示正確答案</label>
+</section>
+
+<main id="caseView" class="grid">
+  <section class="panel video-panel">
+    <div class="video-wrap">
+      <video id="player" muted loop playsinline></video>
+      <div id="noVideo" class="no-video" hidden>找不到影片檔<br><small></small></div>
+    </div>
+    <div class="cat" id="category"></div>
+    <dl class="facts" id="facts"></dl>
+  </section>
+
+  <section class="panel timeline-panel">
+    <h2>調查過程</h2>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+
+  <section class="panel evidence-panel">
+    <div id="verdict" class="verdict pending">等待結論…</div>
+    <div id="truth" class="truth" hidden></div>
+    <h3>整段影片的心跳頻譜 <small>三區合併</small></h3>
+    <div class="seg" id="methodSeg">
+      <button data-m="combined/POS" class="on">POS</button>
+      <button data-m="combined/CHROM">CHROM</button>
+    </div>
+    <div id="spectrum" class="chart"></div>
+    <h3>各臉部區域的心率 <small>來自 agent 的區域比較</small></h3>
+    <div id="regions" class="chart"></div>
+  </section>
+</main>
+
+<main id="tableView" class="table-view" hidden>
+  <div id="summary" class="summary"></div>
+  <div class="table-scroll"><table id="matrix" class="matrix"></table></div>
+  <p class="legend">
+    <span class="chip live">真人</span><span class="chip not_live">非真人</span>
+    <span class="chip inconclusive">無法判定</span><span class="chip agent_failed">失敗</span>
+    　外框綠色＝判對、紅色＝判錯。點任一格可打開該影片的調查過程。
+  </p>
+</main>
+
+<footer class="foot">group04 · 梁景豪、凃旭陞、蔡卓晏 · Hands-on Introduction to Agentic AI 期末專題</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

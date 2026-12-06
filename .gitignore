@@ -1,0 +1,26 @@
+# Videos and recordings (teammates' faces; also too large for GitHub)
+dataset/
+demo/videos/
+web_videos/
+*.avi
+*.mp4
+*.mov
+*.webm
+test_fake.png
+test_live.png
+
+# Proposal files contain names and student IDs
+*.docx
+*.pdf
+*.pptx
+
+# Generated / caches
+graphify-out/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/
+*.log
+
+# Secrets
+.env
